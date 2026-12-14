@@ -79,6 +79,12 @@ class TestListView:
         response = client.get("/widgets/")
         assert response.context["page_size_options"] == [10, 25, 50, 100]
 
+    def test_pagination_declares_alpine_component(self, client, widgets):
+        response = client.get("/widgets/")
+        content = response.content.decode()
+        assert 'x-data="pagination"' in content
+        assert "updatePageSize(" in content
+
     def test_filter_form_in_context(self, client):
         response = client.get("/widgets/")
         assert "filter_form" in response.context
