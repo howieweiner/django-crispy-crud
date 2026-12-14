@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.2 (2026-12-14)
+
+### Fix
+
+- declare the pagination Alpine component on the pagination nav
+
 ## v1.1.1 (2026-07-07)
 
 ### Fix
